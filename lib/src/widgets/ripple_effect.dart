@@ -1,5 +1,7 @@
 import 'dart:ui' as ui;
 
+// package:material_ui needs Flutter 3.47+, so keep material.dart for older SDKs.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
 import '../core/shader_effect_widget.dart';
