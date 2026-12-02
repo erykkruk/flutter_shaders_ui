@@ -12,6 +12,10 @@
 ///   and bottom sheets.
 /// - [AnimatedGradientBorder]: rotating gradient border with optional glow
 ///   for buttons, cards and selected states.
+/// - [ProgressiveBlur]: backdrop blur that fades along a direction, for
+///   iOS-style app bars, tab bars and sheet edges.
+/// - [ShaderMeshGradient]: animated mesh gradient with optional film grain
+///   for onboarding, paywall and hero backdrops.
 ///
 /// ## Effects
 ///
@@ -37,8 +41,10 @@ export 'src/widgets/fire_effect.dart';
 export 'src/widgets/frosted_surface.dart';
 export 'src/widgets/glass_effect.dart';
 export 'src/widgets/glow_orb.dart';
+export 'src/widgets/progressive_blur.dart';
 export 'src/widgets/pulse_effect.dart';
 export 'src/widgets/ripple_effect.dart';
+export 'src/widgets/shader_mesh_gradient.dart';
 export 'src/widgets/shader_skeleton.dart';
 export 'src/widgets/shimmer_effect.dart';
 export 'src/widgets/snow_effect.dart';

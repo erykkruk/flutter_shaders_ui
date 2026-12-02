@@ -36,6 +36,20 @@ Full documentation is hosted at Codigee:
       <img src="https://raw.githubusercontent.com/erykkruk/flutter_shaders_ui/main/doc/screenshots/animated_gradient_border.gif" width="220" alt="Rotating gradient border with glow marking the selected plan and an Ask AI button" />
     </td>
   </tr>
+  <tr>
+    <td align="center"><b><code>ProgressiveBlur</code></b></td>
+    <td align="center"><b><code>ShaderMeshGradient</code></b></td>
+    <td></td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/erykkruk/flutter_shaders_ui/main/doc/media/everyday/progressive_blur.gif" width="220" alt="Playlist cards scrolling under a top bar and a tab bar whose blur fades out towards the content" />
+    </td>
+    <td align="center">
+      <img src="https://raw.githubusercontent.com/erykkruk/flutter_shaders_ui/main/doc/media/everyday/shader_mesh_gradient.gif" width="220" alt="Onboarding screen over a slowly drifting indigo, pink, amber and cyan mesh gradient" />
+    </td>
+    <td></td>
+  </tr>
 </table>
 
 ### Effects
@@ -114,7 +128,7 @@ Full documentation is hosted at Codigee:
 
 ```yaml
 dependencies:
-  flutter_shaders_ui: ^1.3.0
+  flutter_shaders_ui: ^1.4.0
 ```
 
 ## Quick Start
@@ -156,6 +170,8 @@ and `ShaderPerformance`, and degrade gracefully if their shader cannot load.
 | `ShaderSkeleton` + `SkeletonBone` | Loading placeholders that follow your layout, with a shimmer sweep |
 | `FrostedSurface` | Frosted glass app bars, cards, bottom sheets and dialogs (real backdrop blur) |
 | `AnimatedGradientBorder` | Selected cards, focused fields, premium or AI actions, primary buttons |
+| `ProgressiveBlur` | iOS-style app bars, tab bars and sheet edges where content dissolves into the bar |
+| `ShaderMeshGradient` | Onboarding, paywall and login backdrops, hero headers, with optional film grain |
 
 ### Skeleton loading
 
@@ -209,6 +225,56 @@ AnimatedGradientBorder(
 inset by `borderWidth + glowSpread`; with `enabled: false` the inset stays,
 so toggling selection never shifts the layout. `speed: 0` keeps the gradient
 still and stops repainting.
+
+### Progressive blur
+
+```dart
+Stack(
+  children: [
+    ListView(padding: const EdgeInsets.only(top: 120), children: items),
+    const Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      height: 120,
+      child: ProgressiveBlur(
+        sigma: 24,
+        tint: Color(0x99000000),
+        child: SafeArea(child: Center(child: Text('Library'))),
+      ),
+    ),
+  ],
+)
+```
+
+The blur is strongest at `begin` (default top) and fades out by `end`
+(default bottom); flip them for a bottom bar. `tint` fades the same way and
+keeps bar text readable over busy content. It is built from `steps` (default
+6) stacked `BackdropFilter`s, each feathered by a soft ramp, so unlike
+`ImageFilter.shader` based packages it needs neither Impeller nor a recent
+Flutter: it works on Skia, Impeller and the web. Every step blurs the
+backdrop, so use it for bars and sheet edges rather than whole screens.
+
+### Mesh gradient
+
+```dart
+ShaderMeshGradient(
+  colors: const [
+    Color(0xFF6366F1),
+    Color(0xFFEC4899),
+    Color(0xFFF59E0B),
+    Color(0xFF06B6D4),
+  ],
+  grain: 0.3,
+  child: const OnboardingPage(),
+)
+```
+
+Four colour points (top-left, top-right, bottom-left, bottom-right) drift
+slowly and blend into each other; `warp` folds the fields and `grain` adds
+static film grain that hides banding. `speed: 0` renders a still gradient
+once. Until the shader loads, or if it cannot, a plain linear gradient of the
+same colours is shown.
 
 ## Available Effects
 

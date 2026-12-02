@@ -10,6 +10,8 @@ import 'playground/frosted_playground.dart';
 import 'playground/glass_playground.dart';
 import 'playground/glow_orb_playground.dart';
 import 'playground/gradient_border_playground.dart';
+import 'playground/mesh_gradient_playground.dart';
+import 'playground/progressive_blur_playground.dart';
 import 'playground/pulse_playground.dart';
 import 'playground/ripple_playground.dart';
 import 'playground/shimmer_playground.dart';
@@ -28,11 +30,14 @@ const Duration _rippleTapInterval = Duration(milliseconds: 1100);
 ///
 /// Run with `--dart-define=TOUR=true`; the app then cycles through these
 /// without transitions, so a single screen recording can be cut into one
-/// clip per effect.
+/// clip per effect. Add `--dart-define=TOUR_SCENES=mesh_gradient,...` to
+/// record only some of them.
 const List<String> tourSceneNames = [
   'skeleton',
   'frosted',
   'gradient_border',
+  'progressive_blur',
+  'mesh_gradient',
   'snow',
   'aurora',
   'fire',
@@ -45,8 +50,23 @@ const List<String> tourSceneNames = [
   'ripple',
 ];
 
+/// Comma-separated subset of [tourSceneNames] to play, or empty for all.
+const String _tourScenesFilter = String.fromEnvironment('TOUR_SCENES');
+
+/// Scenes the tour plays, in tour order.
+final List<String> _tourScenes = _tourScenesFilter.isEmpty
+    ? tourSceneNames
+    : [
+        for (final name in tourSceneNames)
+          if (_tourScenesFilter.split(',').contains(name)) name,
+      ];
+
 Widget _sceneFor(String name) {
   switch (name) {
+    case 'progressive_blur':
+      return const ProgressiveBlurPlayground();
+    case 'mesh_gradient':
+      return const MeshGradientPlayground();
     case 'skeleton':
       return const SkeletonPlayground();
     case 'frosted':
@@ -99,7 +119,7 @@ class _TourScreenState extends State<TourScreen> {
   }
 
   void _next() {
-    if (_index >= tourSceneNames.length - 1) {
+    if (_index >= _tourScenes.length - 1) {
       _sceneTimer.cancel();
       _tapTimer?.cancel();
       return;
@@ -110,7 +130,7 @@ class _TourScreenState extends State<TourScreen> {
 
   void _syncTaps() {
     _tapTimer?.cancel();
-    if (tourSceneNames[_index] != 'ripple') return;
+    if (_tourScenes[_index] != 'ripple') return;
     _tapTimer = Timer.periodic(_rippleTapInterval, (_) => _tap());
   }
 
@@ -139,7 +159,7 @@ class _TourScreenState extends State<TourScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final name = tourSceneNames[_index];
+    final name = _tourScenes[_index];
     return KeyedSubtree(key: ValueKey(name), child: _sceneFor(name));
   }
 }

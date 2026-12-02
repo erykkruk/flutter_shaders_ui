@@ -9,6 +9,8 @@ import 'playground/frosted_playground.dart';
 import 'playground/glass_playground.dart';
 import 'playground/glow_orb_playground.dart';
 import 'playground/gradient_border_playground.dart';
+import 'playground/mesh_gradient_playground.dart';
+import 'playground/progressive_blur_playground.dart';
 import 'playground/pulse_playground.dart';
 import 'playground/ripple_playground.dart';
 import 'playground/shimmer_playground.dart';
@@ -286,6 +288,18 @@ class GalleryHomeScreen extends StatelessWidget {
       icon: Icons.crop_square_rounded,
       gradient: [Color(0xFF7C3AED), Color(0xFF06B6D4)],
       destination: GradientBorderPlayground(),
+    ),
+    _ShaderCard(
+      title: 'Progressive Blur',
+      icon: Icons.gradient_rounded,
+      gradient: [Color(0xFF0B0F1A), Color(0xFF3B82F6)],
+      destination: ProgressiveBlurPlayground(),
+    ),
+    _ShaderCard(
+      title: 'Mesh Gradient',
+      icon: Icons.blur_on_rounded,
+      gradient: [Color(0xFF6366F1), Color(0xFFEC4899)],
+      destination: MeshGradientPlayground(),
     ),
     _ShaderCard(
       title: 'Snow',
