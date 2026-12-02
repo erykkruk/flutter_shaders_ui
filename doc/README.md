@@ -11,6 +11,8 @@ GPU-accelerated shader-based UI widgets for Flutter. Zero dependencies, zero nat
 | [ShaderSkeleton](everyday_ui.md#shaderskeleton) | Skeleton placeholder with a shimmer sweep | Lists, cards, profile headers while data loads |
 | [FrostedSurface](everyday_ui.md#frostedsurface) | Backdrop-blurred frosted glass | App bars, cards, bottom sheets, dialogs |
 | [AnimatedGradientBorder](everyday_ui.md#animatedgradientborder) | Rotating gradient ring with glow | Selected cards, focused fields, premium and AI actions |
+| [ProgressiveBlur](everyday_ui.md#progressiveblur) | Backdrop blur that fades along a direction | iOS-style app bars, tab bars, bottom sheet edges |
+| [ShaderMeshGradient](everyday_ui.md#shadermeshgradient) | Animated mesh gradient with film grain | Onboarding, paywalls, hero headers, login screens |
 
 ### Backgrounds
 

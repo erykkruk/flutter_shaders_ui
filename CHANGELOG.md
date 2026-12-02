@@ -5,6 +5,29 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-02
+
+### Added
+
+- **`ProgressiveBlur`.** Backdrop blur that fades along a direction,
+  strongest at `begin` and gone at `end`: the variable blur behind iOS-style
+  navigation bars, tab bars and sheet edges. Built from `steps` stacked
+  `BackdropFilter`s, each feathered by a soft ramp painted into its own
+  layer, so it needs neither Impeller nor `ImageFilter.shader` and works on
+  Skia, Impeller and the web on every supported Flutter version. Optional
+  `tint` that fades with the blur, `curve` for the falloff, any direction
+  through `begin` and `end`.
+- **`ShaderMeshGradient`.** Animated mesh gradient: four colour points
+  drifting and blending in roughly linear light, with `warp` folds and
+  optional static film `grain` that hides banding. `speed: 0` renders once
+  and stops repainting; animation follows reduced motion and
+  `ShaderPerformance`. Shows a plain linear gradient of the same colours
+  while the shader loads or if it fails to load.
+- New `mesh_gradient.frag` shader.
+- Example app: Progressive Blur and Mesh Gradient playgrounds, both in the
+  tour, plus `--dart-define=TOUR_SCENES=a,b` to record only some scenes.
+- README and `doc/everyday_ui.md`: sections and demo GIFs for both widgets.
+
 ## [1.3.1] - 2026-12-02
 
 ### Changed

@@ -114,3 +114,86 @@ AnimatedGradientBorder(
 The child is inset by `borderWidth + glowSpread`. Keep `glowSpread` constant
 and animate `glow` or `enabled` so selection changes never move the layout.
 For a snug fit, give the child a radius of about `borderRadius - borderWidth`.
+
+## ProgressiveBlur
+
+Backdrop blur that fades along a direction: strongest at `begin`, gone at
+`end`. This is the variable blur behind iOS-style navigation bars, tab bars
+and sheet edges, where content scrolling underneath dissolves into the bar
+instead of meeting a hard frosted edge.
+
+```dart
+Stack(
+  children: [
+    ListView(padding: const EdgeInsets.only(top: 120), children: items),
+    Positioned(
+      top: 0,
+      left: 0,
+      right: 0,
+      height: 120,
+      child: ProgressiveBlur(
+        sigma: 24,
+        tint: Theme.of(context).colorScheme.surface.withValues(alpha: 0.6),
+        child: const SafeArea(child: Center(child: Text('Library'))),
+      ),
+    ),
+  ],
+)
+```
+
+For a bottom bar, flip the direction with
+`begin: Alignment.bottomCenter, end: Alignment.topCenter`.
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `child` | `null` | Painted on top, unblurred; without it the blur fills its parent |
+| `sigma` | `20` | Blur at `begin`; `0` disables the blur |
+| `begin` | `Alignment.topCenter` | Where the blur is strongest |
+| `end` | `Alignment.bottomCenter` | Where the blur has faded out |
+| `steps` | `6` | Stacked blur layers (1 to 12); more is smoother and costlier |
+| `curve` | `Curves.easeIn` | Falloff from `end` (0) to `begin` (1) |
+| `tint` | `null` | Colour fading from `begin` to transparent at `end` |
+| `enabled` | `true` | `false` renders only `child` |
+
+How it works: `steps` plain `BackdropFilter` blurs are stacked, each adding
+the variance missing to reach the curve at its position and each faded in
+by a soft linear ramp painted into its own layer. There is no special
+renderer requirement: it runs on Skia, Impeller and the web, on every
+Flutter version the package supports (packages built on
+`ImageFilter.shader` need Impeller and Flutter 3.29 or newer).
+
+Performance: every step reads and blurs the backdrop, so cost grows with
+`steps` and the area. Keep it to bars and sheet edges, not whole screens.
+
+## ShaderMeshGradient
+
+Animated mesh gradient: four soft colour fields drifting into each other,
+with optional film grain. A backdrop for onboarding and paywall screens,
+hero headers, login pages and music players.
+
+```dart
+ShaderMeshGradient(
+  colors: const [
+    Color(0xFF6366F1),
+    Color(0xFFEC4899),
+    Color(0xFFF59E0B),
+    Color(0xFF06B6D4),
+  ],
+  grain: 0.3,
+  child: const OnboardingPage(),
+)
+```
+
+| Parameter | Default | Description |
+|-----------|---------|-------------|
+| `child` | `null` | Content on top; without it the gradient fills its parent |
+| `colors` | indigo, pink, amber, cyan | Point colours: top-left, top-right, bottom-left, bottom-right. Fewer than four repeat; extras are ignored |
+| `speed` | `1.0` | Drift speed; `0` renders a still gradient once |
+| `warp` | `0.5` | How much the colour fields fold (0 to 1) |
+| `grain` | `0.0` | Static film grain (0 to 1); 0.2 to 0.4 hides banding |
+| `enabled` | `true` | `false` renders only `child` |
+
+The grain is fixed per physical pixel, so it never flickers. While the
+shader loads, or if it fails to load, an ordinary linear gradient of the
+same colours is shown (when every colour is opaque). Animation freezes under
+reduced motion and follows `ShaderPerformance` frame caps.
