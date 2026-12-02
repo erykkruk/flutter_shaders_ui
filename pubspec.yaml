@@ -44,6 +44,7 @@ flutter:
     - shaders/glass.frag
     - shaders/glow_orb.frag
     - shaders/gradient_border.frag
+    - shaders/mesh_gradient.frag
     - shaders/pulse.frag
     - shaders/ripple.frag
     - shaders/shimmer.frag
