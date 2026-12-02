@@ -1,6 +1,8 @@
+// package:material_ui needs Flutter 3.47+, so keep material.dart for older SDKs.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_shaders_ui/flutter_shaders_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 // The packaged widgets load their shaders under `packages/...`, which the
 // root package cannot resolve in tests, so they exercise the fallback path.

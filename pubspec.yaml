@@ -2,7 +2,7 @@ name: flutter_shaders_ui
 description: >-
   Ready-to-use Flutter widgets powered by GLSL fragment shaders: skeleton
   loaders, frosted surfaces, gradient borders, glow, aurora, fire and more.
-version: 1.3.0
+version: 1.3.1
 
 homepage: https://github.com/erykkruk/flutter_shaders_ui
 repository: https://github.com/erykkruk/flutter_shaders_ui

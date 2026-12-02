@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_shaders_ui/flutter_shaders_ui.dart';
 
 import 'widgets.dart';

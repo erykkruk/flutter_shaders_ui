@@ -1,6 +1,8 @@
+// package:material_ui needs Flutter 3.47+, so keep material.dart for older SDKs.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
-import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_shaders_ui/flutter_shaders_ui.dart';
+import 'package:flutter_test/flutter_test.dart';
 
 // Shader programs cannot be compiled in the headless `flutter test`
 // environment (no GPU / shader compiler), so these tests exercise the
